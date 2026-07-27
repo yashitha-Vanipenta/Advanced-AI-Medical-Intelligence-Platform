@@ -1,0 +1,10 @@
+Flask
+torch
+torchvision
+opencv-python
+numpy
+Pillow
+pytorch-grad-cam
+scikit-learn
+matplotlib
+tqdm

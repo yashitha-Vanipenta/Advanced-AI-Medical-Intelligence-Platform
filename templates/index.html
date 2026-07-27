@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Advanced AI Medical Intelligence Platform</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f2f5f9;
+            margin:40px;
+        }
+
+        .container{
+            width:1000px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px lightgray;
+        }
+
+        h1{
+            color:#0b5ed7;
+            text-align:center;
+        }
+
+        form{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .center{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        button{
+            background:#0b5ed7;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#084298;
+        }
+
+        .images{
+            display:flex;
+            justify-content:space-around;
+            margin-top:30px;
+        }
+
+        .image-box{
+            text-align:center;
+        }
+
+        img{
+            width:350px;
+            border-radius:8px;
+            border:1px solid #ccc;
+        }
+
+        .result{
+            margin-top:40px;
+            background:#f7f7f7;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        pre{
+            white-space:pre-wrap;
+            font-size:15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Advanced AI Medical Intelligence Platform</h1>
+
+<form action="/predict" method="POST" enctype="multipart/form-data">
+
+    <input type="file" name="image" required>
+
+    <br><br>
+
+    <button type="submit">
+        Predict Disease
+    </button>
+
+</form>
+
+<div class="center">
+
+    <a href="/history">
+        <button type="button">
+            Prediction History
+        </button>
+    </a>
+
+</div>
+
+{% if prediction %}
+
+<div class="images">
+
+    <div class="image-box">
+
+        <h3>Uploaded X-Ray</h3>
+
+        <img src="{{ url_for('uploaded_file', filename=image) }}">
+
+    </div>
+
+    <div class="image-box">
+
+        <h3>Grad-CAM Heatmap</h3>
+
+        <img src="{{ url_for('heatmap_file', filename=heatmap) }}">
+
+    </div>
+
+</div>
+
+<div class="result">
+
+    <h2>Prediction Result</h2>
+
+    <p><b>Disease :</b> {{ prediction.replace("_"," ") }}</p>
+
+    <p><b>Confidence :</b> {{ confidence }} %</p>
+
+    <h3>AI Medical Report</h3>
+
+    <pre>{{ report }}</pre>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

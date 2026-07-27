@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Prediction History</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+background:#f2f5f9;
+
+padding:40px;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+background:white;
+
+}
+
+th,td{
+
+padding:12px;
+
+border:1px solid lightgray;
+
+text-align:center;
+
+}
+
+th{
+
+background:#0b5ed7;
+
+color:white;
+
+}
+
+a{
+
+text-decoration:none;
+
+color:white;
+
+background:#0b5ed7;
+
+padding:10px 18px;
+
+border-radius:5px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Prediction History</h1>
+
+<br>
+
+<a href="/">Home</a>
+
+<br><br>
+
+<table>
+
+<tr>
+
+<th>Image</th>
+
+<th>Prediction</th>
+
+<th>Confidence</th>
+
+<th>Date</th>
+
+</tr>
+
+{% for row in predictions %}
+
+<tr>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2].replace("_"," ") }}</td>
+
+<td>{{ "%.2f"|format(row[3]) }}%</td>
+
+<td>{{ row[5] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>
