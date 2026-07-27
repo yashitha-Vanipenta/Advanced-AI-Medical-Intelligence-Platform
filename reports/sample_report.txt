@@ -1,0 +1,27 @@
+========================================
+
+AI MEDICAL REPORT
+
+Prediction : NORMAL
+
+Confidence : 98.42%
+
+----------------------------------------
+
+Findings
+
+Chest X-ray appears within normal limits.
+
+----------------------------------------
+
+Impression
+
+The AI model predicts a normal chest X-ray.
+
+----------------------------------------
+
+Recommendation
+
+Continue routine clinical follow-up if symptoms persist.
+
+========================================
